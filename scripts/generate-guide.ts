@@ -835,7 +835,11 @@ async function main() {
   drawProgression(doc, fonts);
   drawTracker(doc, fonts);
 
-  const outputPath = resolve(process.cwd(), "public/workout-guide.pdf");
+  const outputPath = resolve(
+    process.cwd(),
+    "public",
+    site.guide.filePath.replace(/^\/+/, ""),
+  );
   mkdirSync(dirname(outputPath), { recursive: true });
   writeFileSync(outputPath, await doc.save());
 
