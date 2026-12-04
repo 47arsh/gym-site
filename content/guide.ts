@@ -20,6 +20,12 @@ export const guideContent = {
   eyebrow: "A beginner strength guide",
   intro:
     "Three full-body sessions a week is enough to build a base. Keep the sessions simple, leave a little in the tank, and let good form lead the way.",
+  planIntro:
+    "Train on non-consecutive days — for example Monday, Wednesday and Friday. Each session should take around 45 minutes.",
+  progressionIntro:
+    "You do not need to add weight every week. Repeat a weight until every set feels controlled, then make the smallest jump you can.",
+  trackerIntro:
+    "Print this page or keep it on your phone. Tick each session and write down the weight you used so next week has a starting point.",
   beforeYouStart: [
     "Warm up for 5-10 minutes before every session: easy cardio, then a few light sets of the first exercise.",
     "Learn each movement with light weight first. A coach or an experienced friend should check your form before you load it up.",
