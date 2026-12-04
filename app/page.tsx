@@ -6,6 +6,7 @@ import { Hero } from "@/components/sections/Hero";
 import { Programs } from "@/components/sections/Programs";
 import { Plans } from "@/components/sections/Plans";
 import { Team } from "@/components/sections/Team";
+import { Guide } from "@/components/sections/Guide";
 
 export default function HomePage() {
   return (
@@ -16,6 +17,7 @@ export default function HomePage() {
         {site.programs.length > 0 && <Programs />}
         {site.plans.length > 0 && <Plans />}
         {(site.trainers.length > 0 || site.gallery.length > 0) && <Team />}
+        {site.guide.filePath && <Guide />}
       </main>
       <Footer />
       <MobileBar />
