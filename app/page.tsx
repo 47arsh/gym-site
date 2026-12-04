@@ -1,10 +1,17 @@
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { MobileBar } from "@/components/layout/MobileBar";
+import { Hero } from "@/components/sections/Hero";
+
 export default function HomePage() {
   return (
-    <main id="main" className="shell flex min-h-screen items-center">
-      <div>
-        <p className="eyebrow">Scaffolding</p>
-        <h1 className="display mt-6 text-6xl">Site coming together.</h1>
-      </div>
-    </main>
+    <>
+      <Header />
+      <main id="main">
+        <Hero />
+      </main>
+      <Footer />
+      <MobileBar />
+    </>
   );
 }
