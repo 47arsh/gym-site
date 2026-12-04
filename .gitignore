@@ -30,3 +30,6 @@ yarn-error.log*
 
 # working assets (source selection only, not shipped)
 /assets/
+
+# local test artifacts and screenshots
+/.tmp/
