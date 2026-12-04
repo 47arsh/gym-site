@@ -40,8 +40,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: site.hero.image,
-        width: 2400,
-        height: 1400,
+        width: site.hero.imageWidth ?? 1800,
+        height: site.hero.imageHeight ?? 1050,
         alt: `${site.name} training floor`,
       },
     ],

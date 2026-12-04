@@ -20,6 +20,9 @@ export type Hero = {
   subline: string;
   /** Path under /public, e.g. "/images/hero.jpg" */
   image: string;
+  /** Intrinsic image size, used for Open Graph tags. Defaults to 1800 × 1050. */
+  imageWidth?: number;
+  imageHeight?: number;
 };
 
 export type Program = {
@@ -133,6 +136,8 @@ export const site: SiteConfig = {
     subline:
       "Coach-led strength, conditioning and boxing in the heart of Bengaluru. Your first week is on us.",
     image: "/images/hero.jpg",
+    imageWidth: 1800,
+    imageHeight: 1050,
   },
 
   programs: [

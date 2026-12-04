@@ -19,7 +19,7 @@ export function Hero() {
         fill
         priority
         sizes="100vw"
-        className="-z-20 object-cover object-[64%_center] [filter:saturate(0.85)_contrast(1.06)_brightness(0.82)]"
+        className="-z-20 object-cover object-[64%_center]"
       />
       <div
         className="absolute inset-0 -z-10 bg-gradient-to-r from-night via-night/80 to-night/15"
@@ -30,7 +30,7 @@ export function Hero() {
         aria-hidden="true"
       />
 
-      <div className="shell w-full pb-14 pt-24 sm:pb-16 lg:pb-20">
+      <div className="shell w-full pb-28 pt-24 sm:pb-16 lg:pb-20">
         <div className="max-w-4xl motion-safe:animate-fade-up">
           <p className="eyebrow">
             Coach-led training in {site.city}
@@ -40,7 +40,12 @@ export function Hero() {
             id="hero-heading"
             className="display mt-6 max-w-[11ch] text-[clamp(3.6rem,10.5vw,8.75rem)] text-ink"
           >
-            {firstLine && <>{firstLine} </>}
+            {firstLine && (
+              <>
+                {firstLine}
+                {" "}
+              </>
+            )}
             <span className="text-accent">{lastWord}</span>
           </h1>
 

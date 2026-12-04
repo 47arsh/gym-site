@@ -20,7 +20,7 @@ export function Logo({ className = "" }: { className?: string }) {
         />
       ) : (
         <>
-          <span className="display text-2xl leading-none text-ink">
+          <span className="display text-xl leading-none text-ink sm:text-2xl">
             {site.name}
           </span>
           <span
