@@ -40,7 +40,8 @@ update this file.
 Both are loaded through `next/font/google`, which self-hosts the files at build
 time. The PDF generator runs offline using the bundled
 `scripts/fonts/Anton-Regular.ttf` and the standard Helvetica faces built into
-PDF readers.
+PDF readers. The full SIL Open Font License for Anton is included at
+`scripts/fonts/OFL.txt`.
 
 ## Libraries
 

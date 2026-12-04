@@ -12,8 +12,10 @@ type NavLink = {
 
 export function MobileNav({ links }: { links: NavLink[] }) {
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const restoreFocusRef = useRef(false);
 
   useEffect(() => {
     if (!open) return;
@@ -21,9 +23,11 @@ export function MobileNav({ links }: { links: NavLink[] }) {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     closeRef.current?.focus();
+    const toggle = toggleRef.current;
 
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
+        restoreFocusRef.current = true;
         setOpen(false);
         return;
       }
@@ -53,12 +57,17 @@ export function MobileNav({ links }: { links: NavLink[] }) {
     return () => {
       document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", onKeyDown);
+      if (restoreFocusRef.current) {
+        restoreFocusRef.current = false;
+        toggle?.focus();
+      }
     };
   }, [open]);
 
   return (
     <>
       <button
+        ref={toggleRef}
         type="button"
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
@@ -73,7 +82,10 @@ export function MobileNav({ links }: { links: NavLink[] }) {
         <>
           <div
             className="fixed inset-x-0 bottom-0 top-[72px] z-40 bg-night/75 backdrop-blur-sm lg:hidden"
-            onClick={() => setOpen(false)}
+            onClick={() => {
+              restoreFocusRef.current = true;
+              setOpen(false);
+            }}
             aria-hidden="true"
           />
           <div
@@ -91,7 +103,10 @@ export function MobileNav({ links }: { links: NavLink[] }) {
               <button
                 ref={closeRef}
                 type="button"
-                onClick={() => setOpen(false)}
+                onClick={() => {
+                  restoreFocusRef.current = true;
+                  setOpen(false);
+                }}
                 className="inline-flex h-10 w-10 items-center justify-center rounded-[7px] border border-line text-ink hover:border-accent hover:text-accent"
               >
                 <Close className="h-5 w-5" />
