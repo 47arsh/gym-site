@@ -5,6 +5,7 @@ import { MobileBar } from "@/components/layout/MobileBar";
 import { Hero } from "@/components/sections/Hero";
 import { Programs } from "@/components/sections/Programs";
 import { Plans } from "@/components/sections/Plans";
+import { Team } from "@/components/sections/Team";
 
 export default function HomePage() {
   return (
@@ -14,6 +15,7 @@ export default function HomePage() {
         <Hero />
         {site.programs.length > 0 && <Programs />}
         {site.plans.length > 0 && <Plans />}
+        {(site.trainers.length > 0 || site.gallery.length > 0) && <Team />}
       </main>
       <Footer />
       <MobileBar />
