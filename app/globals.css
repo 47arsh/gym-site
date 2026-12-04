@@ -132,4 +132,8 @@
   .skip-link {
     @apply fixed left-4 top-4 z-[100] -translate-y-24 rounded-[6px] bg-accent px-4 py-3 text-sm font-semibold text-night transition focus:translate-y-0;
   }
+
+  .faq-item[open] .faq-icon {
+    transform: rotate(45deg);
+  }
 }
